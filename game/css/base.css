@@ -1,0 +1,181 @@
+/* The Sunken Astrolabe: abyssal indigo, aged brass, seafoam and molten amber.
+   A fixed 1280x720 stage scaled to the window, lantern vignettes over a
+   flooded foundry backdrop of rings, bubbles and kiln-glass glow. */
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  height: 100%;
+  background: #05070f;
+  overflow: hidden;
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+  color: #f1faee;
+}
+
+#viewport {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background:
+    radial-gradient(900px 500px at 50% 115%, rgba(244, 162, 97, 0.16), transparent 60%),
+    radial-gradient(700px 420px at 12% -10%, rgba(46, 196, 182, 0.14), transparent 60%),
+    #05070f;
+}
+
+#stage {
+  position: relative;
+  width: 1280px;
+  height: 720px;
+  flex: none;
+  overflow: hidden;
+  border-radius: 18px;
+  border: 2px solid rgba(212, 163, 115, 0.55);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.75), inset 0 0 120px rgba(0, 0, 0, 0.55);
+  background:
+    radial-gradient(560px 340px at 50% 42%, rgba(46, 196, 182, 0.13), transparent 65%),
+    radial-gradient(420px 260px at 86% 88%, rgba(230, 57, 70, 0.10), transparent 65%),
+    radial-gradient(380px 240px at 8% 84%, rgba(244, 162, 97, 0.12), transparent 65%),
+    repeating-radial-gradient(circle at 50% 44%, transparent 0 86px, rgba(212, 163, 115, 0.055) 86px 88px),
+    linear-gradient(180deg, #101736 0%, #0b1021 46%, #070b18 100%);
+}
+
+#stage::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(3px 3px at 12% 72%, rgba(174, 243, 255, 0.75), transparent 70%),
+    radial-gradient(2px 2px at 22% 58%, rgba(174, 243, 255, 0.6), transparent 70%),
+    radial-gradient(4px 4px at 78% 66%, rgba(174, 243, 255, 0.55), transparent 70%),
+    radial-gradient(2px 2px at 88% 40%, rgba(174, 243, 255, 0.7), transparent 70%),
+    radial-gradient(3px 3px at 64% 82%, rgba(244, 162, 97, 0.65), transparent 70%),
+    radial-gradient(2px 2px at 36% 86%, rgba(174, 243, 255, 0.5), transparent 70%),
+    radial-gradient(120% 90% at 50% 45%, transparent 55%, rgba(2, 4, 10, 0.62) 100%);
+  z-index: 1;
+}
+
+#app { position: relative; z-index: 2; height: 100%; display: flex; flex-direction: column; }
+#fx-layer { position: absolute; inset: 0; z-index: 40; pointer-events: none; overflow: hidden; }
+
+button { font: inherit; color: inherit; background: none; border: none; cursor: pointer; }
+button:disabled { cursor: default; opacity: 0.55; }
+
+/* ---- HUD ---- */
+.hud {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 10px 18px;
+  background: linear-gradient(180deg, rgba(16, 23, 54, 0.92), rgba(11, 16, 33, 0.82));
+  border-bottom: 2px solid rgba(212, 163, 115, 0.45);
+}
+.hud-title {
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  color: #e9c893;
+  font-size: 17px;
+  white-space: nowrap;
+}
+.hud-hp { display: flex; align-items: center; gap: 8px; font-size: 16px; }
+.hud-heart { color: #e63946; font-size: 20px; text-shadow: 0 0 10px rgba(230, 57, 70, 0.8); }
+.hp-bar {
+  width: 150px; height: 14px; border-radius: 8px;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(212, 163, 115, 0.6);
+  overflow: hidden;
+}
+.hp-fill {
+  display: block; height: 100%;
+  background: linear-gradient(90deg, #b91c2e, #e63946 60%, #ff7b6b);
+  transition: width 0.45s ease;
+}
+.hud-stat { font-size: 16px; white-space: nowrap; }
+.hud-relics { display: flex; gap: 6px; margin-left: auto; }
+.relic {
+  width: 36px; height: 36px; display: grid; place-items: center;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #2b3a66, #141d38);
+  border: 1.6px solid rgba(212, 163, 115, 0.75);
+  box-shadow: 0 0 10px rgba(212, 163, 115, 0.25);
+}
+.relic-icon { width: 24px; height: 24px; }
+.hud-buttons { display: flex; gap: 8px; }
+.hud-btn {
+  padding: 7px 13px;
+  border-radius: 10px;
+  border: 1.6px solid rgba(212, 163, 115, 0.7);
+  background: linear-gradient(180deg, #24365e, #16223f);
+  font-weight: 700;
+  font-size: 14px;
+}
+.hud-btn:hover { border-color: #f4a261; color: #ffd9ae; }
+
+.screen-title {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 34px;
+  letter-spacing: 2px;
+  color: #e9c893;
+  text-align: center;
+  text-shadow: 0 2px 18px rgba(244, 162, 97, 0.35);
+}
+.screen-sub { text-align: center; color: #c8d6f5; font-size: 16.5px; line-height: 1.45; max-width: 860px; }
+.gold-text { color: #ffd166; }
+.banner-line { color: #2ec4b6; font-weight: 700; text-align: center; font-size: 17px; }
+
+.big-btn {
+  padding: 13px 30px;
+  border-radius: 14px;
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: 0.4px;
+  color: #241503;
+  background: linear-gradient(180deg, #ffd9ae, #f4a261 55%, #d97b3f);
+  border: 2px solid #ffe3c2;
+  box-shadow: 0 8px 24px rgba(244, 162, 97, 0.35), inset 0 1px 0 #fff8;
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+.big-btn:hover { transform: translateY(-2px); box-shadow: 0 12px 30px rgba(244, 162, 97, 0.5); }
+.ghost-btn {
+  color: #e9c893;
+  background: linear-gradient(180deg, #24365e, #141d38);
+  border-color: rgba(212, 163, 115, 0.8);
+  box-shadow: none;
+}
+
+/* ---- floating combat text ---- */
+.float-num {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  font-family: Georgia, serif;
+  font-weight: 900;
+  font-size: 38px;
+  color: #ffd166;
+  text-shadow: 0 2px 0 #7a2d12, 0 0 18px rgba(244, 162, 97, 0.9);
+  animation: float-up 1.15s ease-out forwards;
+  white-space: nowrap;
+}
+.float-num.small { font-size: 24px; }
+.float-num.hurt { color: #ff8fa3; text-shadow: 0 2px 0 #5c0a18, 0 0 18px rgba(230, 57, 70, 0.9); }
+.float-num.good { color: #7bf1d3; text-shadow: 0 2px 0 #063d35, 0 0 18px rgba(46, 196, 182, 0.9); }
+@keyframes float-up {
+  0% { opacity: 0; margin-top: 16px; scale: 0.7; }
+  18% { opacity: 1; scale: 1.18; }
+  34% { scale: 1; }
+  100% { opacity: 0; margin-top: -64px; }
+}
+
+.shake { animation: shake 0.38s ease; }
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-9px) rotate(-1.2deg); }
+  45% { transform: translateX(8px) rotate(1deg); }
+  70% { transform: translateX(-5px); }
+}
+.flash-red { animation: flash-red 0.4s ease; }
+@keyframes flash-red {
+  0% { filter: brightness(2.4) sepia(1) hue-rotate(-45deg) saturate(4); }
+  100% { filter: none; }
+}
